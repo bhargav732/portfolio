@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Iconic — Bhargav Malam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #0A0A0A;
+            --gold: #D4AF37;
+            --gold-light: #F0D060;
+            --gold-dim: rgba(212, 175, 55, 0.18);
+            --gold-border: rgba(212, 175, 55, 0.35);
+            --champagne: #F7E7CE;
+            --white: #FAF8F4;
+            --grey: #888;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ── CUSTOM CURSOR ── */
+        #cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width .2s, height .2s, background .2s, opacity .2s;
+            mix-blend-mode: normal;
+        }
+
+        #cursor-ring {
+            position: fixed;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width .35s cubic-bezier(.16, 1, .3, 1), height .35s cubic-bezier(.16, 1, .3, 1), border-color .3s, opacity .3s;
+            opacity: .6;
+        }
+
+        body.cursor-hover #cursor {
+            width: 6px;
+            height: 6px;
+            background: var(--gold-light);
+        }
+
+        body.cursor-hover #cursor-ring {
+            width: 58px;
+            height: 58px;
+            opacity: 1;
+            border-color: var(--gold-light);
+        }
+
+        /* Gold trail dots */
+        .trail-dot {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            pointer-events: none;
+            z-index: 9990;
+            transform: translate(-50%, -50%);
+            animation: trailFade .6s forwards;
+        }
+
+        @keyframes trailFade {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+
+        /* ── GEOMETRIC BG ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(212, 175, 55, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, .04) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.4rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid transparent;
+            transition: background .4s, border-color .4s;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, .92);
+            backdrop-filter: blur(16px);
+            border-color: var(--gold-border);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: .18em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--champagne);
+            text-decoration: none;
+            font-size: .72rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            transition: color .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        /* corner SVG ornament */
+        .corner-ornament {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 260px;
+            opacity: .25;
+        }
+
+        .hero-eyebrow {
+            font-size: .68rem;
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.6rem;
+            animation: fadeUp .8s .2s both;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 12vw, 9rem);
+            font-weight: 900;
+            line-height: .92;
+            letter-spacing: -.01em;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #9A7B1A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeUp .9s .35s both;
+        }
+
+        .hero-tagline {
+            margin-top: 1.8rem;
+            font-size: clamp(.85rem, 2vw, 1.05rem);
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            color: var(--champagne);
+            font-weight: 400;
+            animation: fadeUp .8s .55s both;
+        }
+
+        /* Gold arc */
+        .arc-wrap {
+            position: relative;
+            width: 380px;
+            max-width: 90vw;
+            height: 28px;
+            margin: 1.4rem auto 0;
+            animation: fadeUp .8s .65s both;
+            overflow: visible;
+        }
+
+        .arc-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .arc-path {
+            fill: none;
+            stroke: url(#arcGrad);
+            stroke-width: 1.5;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: arcDraw 1.6s 1s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        @keyframes arcDraw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .hero-cta {
+            margin-top: 3.2rem;
+            animation: fadeUp .8s .85s both;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: .95rem 2.8rem;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .72rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: color .35s;
+            cursor: none;
+        }
+
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+            z-index: -1;
+        }
+
+        .btn-gold:hover {
+            color: var(--black);
+        }
+
+        .btn-gold:hover::before {
+            transform: scaleX(1);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            animation: fadeUp .8s 1.2s both;
+        }
+
+        .scroll-indicator span {
+            font-size: .6rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--grey);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s 1.5s infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: .3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ── SECTION COMMON ── */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-label span {
+            font-size: .63rem;
+            letter-spacing: .42em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--gold-border), transparent);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--white);
+        }
+
+        .section-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ── SERVICES ── */
+        #services {
+            padding: 8rem 0;
+        }
+
+        .services-intro {
+            max-width: 520px;
+            margin-bottom: 4rem;
+        }
+
+        .services-intro p {
+            margin-top: 1.2rem;
+            color: var(--grey);
+            font-size: .9rem;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--gold-border);
+            padding: 2.8rem 2.2rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: background .35s, transform .35s;
+            cursor: none;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform .4s;
+        }
+
+        .service-card:hover {
+            background: rgba(212, 175, 55, .06);
+            transform: translateY(-4px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-number {
+            font-size: .62rem;
+            letter-spacing: .4em;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.5rem;
+            opacity: .85;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: .9rem;
+            line-height: 1.25;
+        }
+
+        .card-desc {
+            font-size: .82rem;
+            color: var(--grey);
+            line-height: 1.75;
+        }
+
+        .card-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 1.8rem;
+            font-size: .7rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .card-arrow svg {
+            transition: transform .3s;
+        }
+
+        .service-card:hover .card-arrow svg {
+            transform: translateX(4px);
+        }
+
+        /* ── ABOUT ── */
+        #about {
+            padding: 8rem 0;
+        }
+
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-frame {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border: 1px solid var(--gold-border);
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-frame::before {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .about-monogram {
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: .3;
+            user-select: none;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            width: 110px;
+            height: 110px;
+            border: 1px solid var(--gold-border);
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .2rem;
+        }
+
+        .badge-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .badge-label {
+            font-size: .55rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--grey);
+            text-align: center;
+        }
+
+        .about-content {}
+
+        .about-content p {
+            margin-top: 1.4rem;
+            color: var(--grey);
+            font-size: .9rem;
+            line-height: 1.85;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .6rem;
+            margin-top: 2rem;
+            list-style: none;
+        }
+
+        .skills-list li {
+            border: 1px solid var(--gold-border);
+            padding: .4rem 1rem;
+            font-size: .68rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--champagne);
+        }
+
+        /* ── PORTFOLIO ── */
+        #portfolio {
+            padding: 8rem 0;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2.5rem 0;
+        }
+
+        .filter-btn {
+            padding: .45rem 1.3rem;
+            border: 1px solid var(--gold-border);
+            background: transparent;
+            color: var(--grey);
+            font-family: 'Montserrat', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            cursor: none;
+            transition: all .3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .masonry {
+            columns: 3 280px;
+            column-gap: 1rem;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            border: 1px solid var(--gold-border);
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+            transition: opacity .4s;
+        }
+
+        .masonry-item.hidden {
+            display: none;
+        }
+
+        .masonry-thumb {
+            width: 100%;
+            display: block;
+            aspect-ratio: attr(data-ratio);
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .masonry-item:nth-child(3n+1) .masonry-thumb {
+            aspect-ratio: 4/5;
+        }
+
+        .masonry-item:nth-child(3n+2) .masonry-thumb {
+            aspect-ratio: 16/9;
+        }
+
+        .masonry-item:nth-child(3n+3) .masonry-thumb {
+            aspect-ratio: 1;
+        }
+
+        .thumb-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, .07) 0%, rgba(10, 10, 10, .6) 100%);
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: rgba(212, 175, 55, .2);
+            font-style: italic;
+        }
+
+        .masonry-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, .88);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .35s;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            opacity: 1;
+        }
+
+        .overlay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-bottom: .4rem;
+        }
+
+        .overlay-cat {
+            font-size: .65rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--grey);
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            padding: 8rem 0 4rem;
+        }
+
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 5rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.6rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border: 1px solid var(--gold-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--gold);
+        }
+
+        .contact-text {
+            font-size: .85rem;
+            color: var(--grey);
+            line-height: 1.6;
+        }
+
+        .contact-text strong {
+            display: block;
+            color: var(--champagne);
+            font-weight: 500;
+            margin-bottom: .2rem;
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .social-row {
+            display: flex;
+            gap: .8rem;
+            margin-top: 2.5rem;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--gold-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background .3s, border-color .3s;
+            cursor: none;
+        }
+
+        .social-link:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+        }
+
+        .social-link svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--gold);
+        }
+
+        .contact-form {}
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--gold-border);
+            padding: .9rem 1.2rem;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: .82rem;
+            outline: none;
+            transition: border-color .3s;
+            resize: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #444;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            height: 130px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: .72rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            cursor: none;
+            position: relative;
+            overflow: hidden;
+            transition: color .35s;
+        }
+
+        .form-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+            z-index: -1;
+        }
+
+        .form-submit:hover {
+            color: var(--black);
+        }
+
+        .form-submit:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--gold-border);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: .3em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: .6rem;
+        }
+
+        .footer-copy {
+            font-size: .65rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #444;
+        }
+
+        /* ── REVEAL ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .8s cubic-bezier(.4, 0, .2, 1), transform .8s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        .reveal-delay-1 {
+            transition-delay: .1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: .2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: .3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: .4s;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            nav {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .masonry {
+                columns: 2 200px;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .masonry {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CURSOR -->
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <div class="nav-logo">Be Iconic</div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <!-- Corner ornament SVG -->
+        <svg class="corner-ornament" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="260" y1="0" x2="0" y2="260" stroke="#D4AF37" stroke-width=".5" />
+            <line x1="220" y1="0" x2="0" y2="220" stroke="#D4AF37" stroke-width=".5" />
+            <line x1="180" y1="0" x2="0" y2="180" stroke="#D4AF37" stroke-width=".5" />
+            <line x1="140" y1="0" x2="0" y2="140" stroke="#D4AF37" stroke-width=".5" />
+            <circle cx="240" cy="20" r="2" fill="#D4AF37" />
+            <circle cx="200" cy="10" r="1.5" fill="#D4AF37" />
+            <circle cx="20" cy="240" r="2" fill="#D4AF37" />
+            <path d="M260 0 L200 0 L260 60 Z" fill="rgba(212,175,55,0.05)" />
+        </svg>
+
+        <p class="hero-eyebrow">Premium Creative Studio · Est. Porbandar</p>
+        <h1 class="hero-title">BE<br>ICONIC</h1>
+        <p class="hero-tagline">Create &nbsp;·&nbsp; Code &nbsp;·&nbsp; Capture</p>
+
+        <div class="arc-wrap">
+            <svg class="arc-svg" viewBox="0 0 380 28" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="transparent" />
+                        <stop offset="30%" stop-color="#D4AF37" />
+                        <stop offset="70%" stop-color="#F0D060" />
+                        <stop offset="100%" stop-color="transparent" />
+                    </linearGradient>
+                </defs>
+                <path class="arc-path" d="M10,22 Q190,-8 370,22" />
+            </svg>
+        </div>
+
+        <div class="hero-cta">
+            <a href="#portfolio" class="btn-gold">View My Work</a>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="container">
+            <div class="services-intro reveal">
+                <div class="section-label"><span>What I Do</span></div>
+                <h2 class="section-title">Crafting <em>Iconic</em><br>Experiences</h2>
+                <p>From digital interfaces to print collateral—every deliverable is engineered with precision and
+                    elevated with artistry.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="card-number">01</div>
+                    <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+                        <rect x="4" y="8" width="40" height="28" rx="2" stroke="#D4AF37" stroke-width="1.5" />
+                        <path d="M16 44h16M24 36v8" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M12 22l5 5 9-9" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <h3 class="card-title">Web & App Development</h3>
+                    <p class="card-desc">Responsive, high-performance web applications and mobile-first interfaces built
+                        with modern frameworks and obsessive attention to detail.</p>
+                    <a href="#contact" class="card-arrow">Inquire
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <path d="M1 5h12M8 1l4 4-4 4" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="card-number">02</div>
+                    <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+                        <rect x="6" y="10" width="28" height="20" rx="1" stroke="#D4AF37" stroke-width="1.5" />
+                        <rect x="14" y="18" width="28" height="20" rx="1" stroke="#D4AF37" stroke-width="1.5" />
+                        <circle cx="30" cy="28" r="3" stroke="#D4AF37" stroke-width="1.5" />
+                    </svg>
+                    <h3 class="card-title">Brochure & Card Design</h3>
+                    <p class="card-desc">Luxury print materials that make a lasting impression—business cards,
+                        brochures, and brand collateral crafted with typographic mastery.</p>
+                    <a href="#contact" class="card-arrow">Inquire
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <path d="M1 5h12M8 1l4 4-4 4" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="card-number">03</div>
+                    <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="22" r="14" stroke="#D4AF37" stroke-width="1.5" />
+                        <circle cx="24" cy="22" r="5" stroke="#D4AF37" stroke-width="1.5" />
+                        <path d="M24 8V5M24 39v-3M38 22h3M5 22h3" stroke="#D4AF37" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <h3 class="card-title">Professional Photo Editing</h3>
+                    <p class="card-desc">Retouching, color grading, and compositing that transforms raw captures into
+                        polished editorial and commercial imagery.</p>
+                    <a href="#contact" class="card-arrow">Inquire
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <path d="M1 5h12M8 1l4 4-4 4" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="service-card reveal reveal-delay-4">
+                    <div class="card-number">04</div>
+                    <svg class="card-icon" viewBox="0 0 48 48" fill="none">
+                        <rect x="4" y="12" width="28" height="24" rx="2" stroke="#D4AF37" stroke-width="1.5" />
+                        <path d="M32 20l10-6v20l-10-6V20Z" stroke="#D4AF37" stroke-width="1.5"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <h3 class="card-title">Video Production</h3>
+                    <p class="card-desc">Cinematic brand films, reels, and promotional videos—full-cycle from concept
+                        through post-production with precision color and sound design.</p>
+                    <a href="#contact" class="card-arrow">Inquire
+                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                            <path d="M1 5h12M8 1l4 4-4 4" stroke="#D4AF37" stroke-width="1.3" stroke-linecap="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="about-inner">
+                <div class="about-visual reveal">
+                    <div class="about-frame">
+                        <div class="about-monogram">BM</div>
+                    </div>
+                    <div class="about-badge">
+                        <div class="badge-num">7+</div>
+                        <div class="badge-label">Years of<br>Mastery</div>
+                    </div>
+                </div>
+
+                <div class="about-content reveal reveal-delay-2">
+                    <div class="section-label"><span>The Founder</span></div>
+                    <h2 class="section-title">Bhargav<br><em>Malam</em></h2>
+                    <p>A multidisciplinary creative technologist with over a decade of experience at the intersection of
+                        design and engineering. Based in Porbandar, delivering world-class work globally.</p>
+                    <p>Bhargav's philosophy is simple: every pixel, every frame, every line of code should earn its
+                        place. The result is work that is not just functional—it is memorable.</p>
+                    <ul class="skills-list">
+                        <li>React / Next.js</li>
+                        <li>UI/UX Design</li>
+                        <li>Photoshop , Canava</li>
+                        <li>After Effect, Premiere Pro, Capcut</li>
+                        <li>Brand Identity</li>
+                        <li>Motion Design</li>
+                        <li>Tailwind CSS</li>
+                        <li>Figma</li>
+                        <li>Flutter , Dart , Firebase </li>
+                        <li>HTML , CSS , JavaScript</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label"><span>Selected Work</span></div>
+                <h2 class="section-title">The <em>Portfolio</em></h2>
+            </div>
+
+            <div class="filter-bar reveal reveal-delay-1">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web & App</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="photo">Photography</button>
+                <button class="filter-btn" data-filter="video">Video</button>
+            </div>
+
+            <div class="masonry reveal reveal-delay-2" id="gallery">
+                <div class="masonry-item" data-cat="web">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">W</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">E-Commerce Platform</div>
+                        <div class="overlay-cat">Web Development</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="photo">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">P</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Portrait Series</div>
+                        <div class="overlay-cat">Photography</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="design">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">D</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Brand Identity System</div>
+                        <div class="overlay-cat">Brochure & Card Design</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="video">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">V</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Brand Film</div>
+                        <div class="overlay-cat">Video Production</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="web">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">W</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">SaaS Dashboard</div>
+                        <div class="overlay-cat">Web Development</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="design">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">D</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Luxury Business Cards</div>
+                        <div class="overlay-cat">Print Design</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="photo">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">P</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Product Shoot</div>
+                        <div class="overlay-cat">Photography & Editing</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="video">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">V</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Social Media Reel</div>
+                        <div class="overlay-cat">Video Production</div>
+                    </div>
+                </div>
+                <div class="masonry-item" data-cat="web">
+                    <div class="masonry-thumb">
+                        <div class="thumb-inner">W</div>
+                    </div>
+                    <div class="masonry-overlay">
+                        <div class="overlay-title">Portfolio Website</div>
+                        <div class="overlay-cat">Web Development</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <div class="reveal">
+                <div class="section-label"><span>Get In Touch</span></div>
+                <h2 class="section-title">Start a <em>Project</em></h2>
+            </div>
+
+            <div class="contact-inner" style="margin-top:3.5rem;">
+                <div class="contact-info reveal">
+                    <h3>Let's create something iconic together.</h3>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Phone</strong>
+                            +91 XXXXX XXXXX
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z" />
+                                <path d="M22 6l-10 7L2 6" fill="none" stroke="#D4AF37" stroke-width="1.5" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Email</strong>
+                            hello@beiconic.in
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5Z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <strong>Location</strong>
+                            Near Nayara Petrol Pump, Khapat, Porbandar, Gujarat
+                        </div>
+                    </div>
+
+                    <div class="social-row">
+                        <a href="#" class="social-link" title="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="#D4AF37"
+                                    stroke-width="1.5" fill="none" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" stroke="#D4AF37"
+                                    stroke-width="1.5" fill="none" />
+                                <path d="M17.5 6.5h.01" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"
+                                    fill="none" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
+                                    stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" title="Email">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2Z"
+                                    stroke="#D4AF37" stroke-width="1.5" />
+                                <path d="M22 6l-10 7L2 6" stroke="#D4AF37" stroke-width="1.5" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form reveal reveal-delay-2">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email Address">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Tell me about your project…"></textarea>
+                    </div>
+                    <button class="form-submit">Send Message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Be Iconic</div>
+            <p class="footer-copy">© 2025 Bhargav Malam · All rights reserved · Porbandar, Gujarat</p>
+        </div>
+    </footer>
+
+    <script>
+        // ── CUSTOM CURSOR ──
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        const trailBuffer = [];
+        let lastTrail = 0;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+            // trail
+            const now = Date.now();
+            if (now - lastTrail > 40) {
+                lastTrail = now;
+                const dot = document.createElement('div');
+                dot.className = 'trail-dot';
+                dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+                dot.style.opacity = '.7';
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 620);
+            }
+        });
+
+        function animateRing() {
+            rx += (mx - rx) * .12;
+            ry += (my - ry) * .12;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .service-card, .masonry-item, .filter-btn, .social-link').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+        // ── NAVBAR SCROLL ──
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ── SCROLL REVEAL ──
+        const revealEls = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: .12 });
+        revealEls.forEach(el => obs.observe(el));
+
+        // ── PORTFOLIO FILTER ──
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.masonry-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.cat === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
